@@ -1,0 +1,161 @@
+/* 1. Hela sidan */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #203d35;
+  background: #faf8f3;
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3 {
+  margin-top: 0;
+}
+
+h3 {
+  font-size: 18px;
+}
+
+/* 2. Sidhuvudet */
+header {
+  padding: 24px;
+  margin-bottom: 24px;
+  border-radius: 12px;
+  background: #203d35;
+  color: white;
+}
+
+header a {
+  color: white;
+}
+
+/* 3. Menyer och knappar */
+label {
+  display: block;
+  margin-top: 12px;
+}
+
+button,
+select {
+  font: inherit;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+select {
+  width: 100%;
+  border: 1px solid #bec9c0;
+  background: white;
+  color: #203d35;
+}
+
+button {
+  border: 0;
+  background: #203d35;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #365e51;
+}
+
+button:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid #c96445;
+  outline-offset: 3px;
+}
+
+/* 4. Butikens kolumner */
+main {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+#product-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* 5. Produktkort */
+.product-card,
+#cart-panel {
+  padding: 18px;
+  border: 1px solid #dfe4dc;
+  border-radius: 12px;
+  background: white;
+}
+
+.product-image {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background: #f0f2eb;
+  border-radius: 8px;
+}
+
+.product-price {
+  font-weight: bold;
+}
+
+.add-button,
+#order-button {
+  width: 100%;
+}
+
+/* 6. Varukorgen */
+#cart-items {
+  padding: 0;
+  list-style: none;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid #dfe4dc;
+}
+
+.cart-image {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 7. Fel och bekräftelse */
+.error {
+  color: #942f22;
+}
+
+#order-feedback {
+  font-weight: bold;
+}
+
+/* 8. Mobil: lägg rutorna under varandra */
+@media (max-width: 760px) {
+  main,
+  #product-list {
+    grid-template-columns: 1fr;
+  }
+}

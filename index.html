@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Musses butik</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- 1. Sidhuvudet -->
+    <header>
+      <h1>Musses butik</h1>
+      <p>Små fynd. Stor känsla.</p>
+      <a href="#cart-panel">Varukorg (<span id="cart-count">0</span>)</a>
+    </header>
+
+    <main>
+      <!-- 2. Produkter och menyer -->
+      <section id="catalog" aria-labelledby="catalog-title">
+        <h2 id="catalog-title">Våra produkter</h2>
+        <p id="product-count">0 produkter</p>
+
+        <label for="category-select">Kategori</label>
+        <select id="category-select">
+          <option value="all">Alla produkter</option>
+        </select>
+
+        <label for="sort-select">Sortera efter</label>
+        <select id="sort-select">
+          <option value="default">Ursprunglig ordning</option>
+          <option value="price-asc">Pris: lägst först</option>
+          <option value="price-desc">Pris: högst först</option>
+          <option value="title-asc">Namn: A–Ö</option>
+          <option value="title-desc">Namn: Ö–A</option>
+        </select>
+
+        <p id="load-status" class="status" role="status"></p>
+        <button id="retry-button" type="button" hidden>Försök igen</button>
+        <div id="product-list"></div>
+      </section>
+
+      <!-- 3. Varukorgen -->
+      <aside id="cart-panel" aria-labelledby="cart-title">
+        <h2 id="cart-title">Varukorg</h2>
+        <p id="cart-empty">Din varukorg är tom.</p>
+        <ul id="cart-items"></ul>
+        <p>Totalt: <strong id="cart-total">0.00 USD</strong></p>
+        <button id="order-button" type="button">Beställ</button>
+        <p id="order-feedback" role="status"></p>
+        <p><small>Priser i USD. Ingen valutaväxling. Endast köp.</small></p>
+      </aside>
+    </main>
+
+    <footer><p>Musses butik · projekt för e-handelsapplikation</p></footer>
+
+    <!-- 4. Mall för ett produktkort -->
+    <template id="product-template">
+      <article class="product-card">
+        <img
+          class="product-image"
+          alt=""
+          loading="lazy"
+          width="300"
+          height="180"
+        />
+        <p class="product-category"></p>
+        <h3 class="product-title"></h3>
+        <p class="product-price"></p>
+        <button class="add-button" type="button">Lägg i varukorg</button>
+      </article>
+    </template>
+
+    <!-- 5. Mall för en rad i varukorgen -->
+    <template id="cart-template">
+      <li class="cart-item">
+        <img class="cart-image" alt="" width="48" height="48" />
+        <div>
+          <h3 class="cart-item-title"></h3>
+          <p class="cart-item-price"></p>
+          <div class="quantity-controls">
+            <button class="minus-button" type="button">−</button>
+            <span class="quantity"></span>
+            <button class="plus-button" type="button">+</button>
+            <button class="remove-button" type="button">Ta bort</button>
+          </div>
+        </div>
+      </li>
+    </template>
+    <script src="app.js" defer></script>
+  </body>
+</html>
