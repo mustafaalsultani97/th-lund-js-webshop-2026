@@ -14,9 +14,7 @@ body {
   overflow-wrap: anywhere;
 }
 
-h1,
-h2,
-h3 {
+h1, h2, h3 {
   margin-top: 0;
 }
 
@@ -43,8 +41,7 @@ label {
   margin-top: 12px;
 }
 
-button,
-select {
+button, select {
   font: inherit;
   padding: 10px;
   border-radius: 8px;
@@ -91,8 +88,7 @@ main {
 }
 
 /* 5. Produktkort */
-.product-card,
-#cart-panel {
+.product-card, #cart-panel {
   padding: 18px;
   border: 1px solid #dfe4dc;
   border-radius: 12px;
@@ -111,8 +107,7 @@ main {
   font-weight: bold;
 }
 
-.add-button,
-#order-button {
+.add-button, #order-button {
   width: 100%;
 }
 
@@ -154,8 +149,7 @@ main {
 
 /* 8. Mobil: lägg rutorna under varandra */
 @media (max-width: 760px) {
-  main,
-  #product-list {
+  main, #product-list {
     grid-template-columns: 1fr;
   }
 }
