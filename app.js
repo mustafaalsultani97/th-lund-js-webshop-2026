@@ -159,33 +159,54 @@ const placeOrder = () => {
 };
 
 // 10. Styr laddning, lyckat resultat och felmeddelande.
+
+// NYTT: Hitta knappen som redan finns i HTML.
+const retryButton = document.querySelector("#retry-button");
+
 const loadProducts = async () => {
+  // NYTT: Dölj knappen medan vi försöker hämta.
+  retryButton.hidden = true;
+
   loadStatus.textContent = "Hämtar produkter…";
   loadStatus.className = "status";
+
   categorySelect.disabled = true;
   sortSelect.disabled = true;
+
   try {
     products = await fetchProducts();
+
     renderCategories();
     sortSelect.value = "default";
     renderProducts();
+
     loadStatus.textContent = "";
+
     if (products.length === 0) {
       loadStatus.textContent = "Det finns inga produkter att visa.";
     }
   } catch (error) {
     products = [];
+
     renderCategories();
     renderProducts();
+
     loadStatus.className = "status error";
     loadStatus.textContent =
-      "Kunde inte hämta produkter. Kontrollera internet och ladda om sidan.";
+      "Kunde inte hämta produkter. Kontrollera internet och tryck på Försök igen.";
+
+    // NYTT: Visa knappen när hämtningen misslyckas.
+    retryButton.hidden = false;
+
     console.error(error);
   } finally {
     categorySelect.disabled = products.length === 0;
     sortSelect.disabled = products.length === 0;
   }
 };
+
+// NYTT: Försök hämta produkterna igen när kunden klickar.
+retryButton.addEventListener("click", loadProducts);
 
 // 11. Koppla händelser och starta när alla funktioner finns.
 categorySelect.addEventListener("change", renderProducts);
