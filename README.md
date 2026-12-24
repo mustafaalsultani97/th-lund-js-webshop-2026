@@ -72,12 +72,12 @@ Den töms när sidan laddas om.
 
 Jag markerar en ruta först när jag själv har testat funktionen.
 
-- [ ] Produkter visas och kan filtreras och sorteras samtidigt.
-- [ ] Samma produkt får ökat antal, inte dubbla varukorgsrader.
-- [ ] Plus, minus, borttagning och totalsumma fungerar.
-- [ ] Beställning tömmer varukorgen och visar en bekräftelse.
-- [ ] Beställning med tom varukorg visar ett meddelande.
-- [ ] API-fel visar felmeddelande och "Försök igen" fungerar.
+- [x] Produkter visas och kan filtreras och sorteras samtidigt.
+- [x] Samma produkt får ökat antal, inte dubbla varukorgsrader.
+- [x] Plus, minus, borttagning och totalsumma fungerar.
+- [x] Beställning tömmer varukorgen och visar en bekräftelse.
+- [x] Beställning med tom varukorg visar ett meddelande.
+- [x] API-fel visar felmeddelande och "Försök igen" fungerar.
 
 ## Git och GitHub
 
